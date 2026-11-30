@@ -301,6 +301,7 @@ function initializeContactForm() {
   }
   const localPreview = endpoint.origin === window.location.origin && ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname);
   if (endpoint.protocol !== 'https:' && !(endpoint.protocol === 'http:' && localPreview)) return;
+  const formSubmit = endpoint.origin === 'https://formsubmit.co' && /^\/ajax\/[^/]+$/.test(endpoint.pathname);
 
   const status = document.querySelector('#contact-feedback');
   const submitButton = form.querySelector('button[type="submit"]');
@@ -324,17 +325,30 @@ function initializeContactForm() {
     fields.forEach(field => { field.readOnly = true; });
     status.textContent = 'Envoi en cours…';
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), formSubmit ? 45000 : 12000);
     try {
+      const headers = { Accept: 'application/json' };
+      let body = data;
+      if (formSubmit) {
+        headers['Content-Type'] = 'application/json';
+        body = JSON.stringify({
+          ...Object.fromEntries(data),
+          _subject: 'Nouveau message depuis le portfolio',
+          _url: 'https://gabinmrl.github.io/portfolio-gabin-morel/'
+        });
+      }
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
+        headers,
+        body,
         redirect: 'error',
         signal: controller.signal
       });
       const result = response.ok ? await response.json() : null;
-      if (result?.ok !== true) throw new Error('Contact submission was not acknowledged');
+      const submitted = formSubmit
+        ? result?.success === true || result?.success === 'true'
+        : result?.ok === true;
+      if (!submitted) throw new Error('Contact submission was not acknowledged');
       form.reset();
       status.textContent = 'Merci, votre message a été transmis.';
     } catch {
