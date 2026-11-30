@@ -325,7 +325,7 @@ function initializeContactForm() {
     fields.forEach(field => { field.readOnly = true; });
     status.textContent = 'Envoi en cours…';
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), formSubmit ? 45000 : 12000);
+    const timeout = setTimeout(() => controller.abort(), formSubmit ? 60000 : 12000);
     try {
       const headers = { Accept: 'application/json' };
       let body = data;
@@ -352,7 +352,9 @@ function initializeContactForm() {
       form.reset();
       status.textContent = 'Merci, votre message a été transmis.';
     } catch {
-      status.textContent = 'L’envoi n’a pas pu être confirmé. Votre texte est conservé.';
+      status.textContent = formSubmit && controller.signal.aborted
+        ? 'Le service tarde à répondre. Votre message a peut-être déjà été transmis. Votre texte est conservé.'
+        : 'L’envoi n’a pas pu être confirmé. Votre texte est conservé.';
     } finally {
       clearTimeout(timeout);
       submitButton.disabled = false;
