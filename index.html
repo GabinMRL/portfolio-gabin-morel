@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f6f1">
   <title>Gabin Morel — Portfolio de développeur</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=illustrations">
+  <link rel="stylesheet" href="styles.css?v=veille">
   <script src="app.js?v=contact-2" defer></script>
   <script src="projets-iut.js" defer></script>
 </head>
@@ -92,7 +92,10 @@
             <h3>Gérer les emplacements d’un festival</h3>
             <p>J’ai travaillé sur la carte des emplacements, les traductions et les routes de l’API de cette application réalisée en équipe.</p>
             <div class="project-tags"><span>Vue 3</span><span>Express</span><span>PostgreSQL</span></div>
-            <button class="project-open" type="button" data-project="goldencoast" aria-haspopup="dialog" aria-label="Explorer le projet Golden Coast">Explorer le projet <span aria-hidden="true">↗</span></button>
+            <div class="project-actions">
+              <button class="project-open" type="button" data-project="goldencoast" aria-haspopup="dialog" aria-label="Explorer le projet Golden Coast">Explorer le projet <span aria-hidden="true">↗</span></button>
+              <a class="text-link" href="https://github.com/EthanRTZ/SAE_S3" aria-label="Code de Golden Coast sur GitHub">Code sur GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
         <article class="project-card">
@@ -105,7 +108,10 @@
             <h3>Programmer un adversaire pour Puissance X</h3>
             <p>J’ai participé à la version JavaFX et travaillé sur l’algorithme qui permet au robot d’anticiper les coups.</p>
             <div class="project-tags"><span>Java</span><span>JavaFX</span><span>Minimax</span></div>
-            <button class="project-open" type="button" data-project="puissancex" aria-haspopup="dialog" aria-label="Explorer le projet Puissance X">Explorer le projet <span aria-hidden="true">↗</span></button>
+            <div class="project-actions">
+              <button class="project-open" type="button" data-project="puissancex" aria-haspopup="dialog" aria-label="Explorer le projet Puissance X">Explorer le projet <span aria-hidden="true">↗</span></button>
+              <a class="text-link" href="https://github.com/EthanRTZ/SAE_2.126" aria-label="Code de Puissance X sur GitHub">Code sur GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
         <article class="project-card">
@@ -184,22 +190,49 @@
     </section>
 
     <section id="veille" class="watch-section section-shell" aria-labelledby="watch-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">03 — Veille informatique</p><h2 id="watch-title">Tester des traitements asynchrones.</h2></div>
+      <div class="section-heading watch-heading">
+        <div>
+          <p class="eyebrow">Veille informatique</p>
+          <h2 id="watch-title">IA et failles de sécurité</h2>
+          <p class="watch-intro">Je m’intéresse aux failles qui peuvent se glisser dans du code assisté par IA et aux droits qu’on donne aux agents de développement.</p>
+        </div>
+        <p class="watch-reviewed">Sources consultées le <time datetime="2026-12-01">1er décembre 2026</time></p>
       </div>
-      <article class="watch-card watch-note">
-        <div><span class="watch-topic">Tests et fiabilité</span></div>
-        <h3>Comment vérifier un résultat qui tarde à apparaître ?</h3>
-        <p>Un traitement en arrière-plan peut prendre plus ou moins de temps d’un essai à l’autre. Avec une attente fixe, le test risque de vérifier trop tôt. Vérifier la condition à intervalles réguliers permet de s’arrêter dès que le résultat apparaît, ou de signaler un échec à l’expiration du délai.</p>
-        <p class="watch-example">Dans DataCuddle, j’ai fait évoluer les vérifications d’un outil de test interne selon ce principe. Le délai maximal reste un choix important, car il fixe le temps que l’on accepte d’attendre avant de signaler un échec.</p>
-        <details>
-          <summary>Références techniques <span aria-hidden="true">＋</span></summary>
-          <ul class="watch-sources">
-            <li><a href="https://playwright.dev/python/docs/test-assertions">Playwright pour Python</a> présente des assertions qui réessaient automatiquement jusqu’à la réussite ou à l’expiration du délai.</li>
-            <li><a href="https://docs.python.org/3/library/time.html#time.monotonic">La documentation Python</a> explique comment mesurer un temps écoulé sans dépendre des changements de l’horloge système.</li>
-          </ul>
-        </details>
+      <article class="watch-card watch-feature" aria-labelledby="watch-access">
+        <div class="watch-feature-copy">
+          <p class="watch-category">Contrôle d’accès · OWASP 2025</p>
+          <h3 id="watch-access">Un document, deux utilisateurs</h3>
+          <p>Les défauts de contrôle d’accès arrivent en tête du Top 10 OWASP de 2025. Dans Horizon, j’ai travaillé sur un composant de consultation de documents. Ça m’a donné envie de creuser ce que je dois vérifier quand une IA m’aide à écrire une fonctionnalité de ce type.</p>
+          <p>Pour tester une fonctionnalité de téléchargement, je préparerais deux comptes et je vérifierais la réponse de l’API pour chacun. Le serveur doit appliquer la règle d’autorisation avant de renvoyer le fichier.</p>
+          <a class="text-link watch-link" href="https://top10.owasp.org/2025/">Voir le Top 10 OWASP <span aria-hidden="true">↗</span></a>
+        </div>
+        <table class="watch-check">
+          <caption>Test d’accès sur un document fictif</caption>
+          <thead>
+            <tr><th scope="col">Compte de test</th><th scope="col">Résultat attendu</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Compte habilité</th><td>Document accessible</td></tr>
+            <tr><th scope="row">Compte connecté sans autorisation</th><td>Accès refusé</td></tr>
+          </tbody>
+        </table>
       </article>
+      <div class="watch-grid">
+        <article class="watch-card watch-brief" aria-labelledby="watch-autofix">
+          <p class="watch-category">Revue de code · GitHub</p>
+          <h3 id="watch-autofix">Que vaut un correctif proposé par l’IA ?</h3>
+          <p>Copilot Autofix peut suggérer une modification pour certaines alertes d’analyse du code. GitHub demande de relire la suggestion et de la tester avant de l’appliquer.</p>
+          <p>Pour chaque correctif, je garderais un test de régression qui montre le problème et un test qui confirme que les usages existants fonctionnent toujours.</p>
+          <a class="text-link watch-link" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests">Documentation GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="watch-card watch-brief" aria-labelledby="watch-agents">
+          <p class="watch-category">Agents IA · OWASP 2026</p>
+          <h3 id="watch-agents">Quels droits donner à un agent IA ?</h3>
+          <p>Un agent peut lire un ticket et utiliser des outils pour agir. Le guide OWASP sur les agents décrit le risque qu’un contenu externe détourne l’objectif de l’agent.</p>
+          <p>Pour un assistant de suivi de projet, je lui donnerais accès en lecture aux tickets. Il préparerait une proposition, puis une personne la validerait avant toute modification.</p>
+          <a class="text-link watch-link" href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">Lire le guide OWASP sur les agents <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
     <section id="contact" class="contact-section section-shell" aria-labelledby="contact-title">

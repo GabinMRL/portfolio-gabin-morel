@@ -187,3 +187,102 @@ select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   font-size: 11px;
   text-align: center;
 }
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-top: 21px;
+  border-top: 1px solid var(--line);
+}
+.project-actions .project-open {
+  width: auto;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 0;
+  min-height: 44px;
+}
+.project-actions .text-link { min-height: 44px; }
+.watch-heading { gap: 18px 34px; }
+.watch-heading .watch-intro {
+  max-width: 550px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.watch-heading .watch-reviewed {
+  max-width: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+.watch-section .watch-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: 28px clamp(24px, 4vw, 48px);
+  padding: clamp(21px, 4vw, 40px);
+  background: #e9eee7;
+}
+.watch-feature > .watch-feature-copy { display: block; }
+.watch-feature h3 {
+  max-width: none;
+  margin: 10px 0 15px;
+  font-size: clamp(26px, 3.2vw, 36px);
+}
+.watch-brief {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #f0f0e9;
+}
+.watch-brief h3 { margin-top: 10px; }
+.watch-section .watch-category {
+  margin: 0;
+  color: #35574e;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.watch-feature-copy > p:not(.watch-category), .watch-brief > p:not(.watch-category) {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.watch-link {
+  min-height: 44px;
+  color: #31594f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.watch-brief .watch-link { margin-top: auto; }
+.watch-check {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fbfbf7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.watch-check caption {
+  padding: 0 0 8px;
+  color: #35574e;
+  font-weight: 600;
+  text-align: left;
+}
+.watch-check th, .watch-check td {
+  padding: 11px 12px;
+  border: 1px solid #d5ded5;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.watch-check thead th { background: #dfe9df; }
+.watch-check tbody th { font-weight: 500; }
+@media (max-width: 760px) {
+  .watch-section .watch-feature { grid-template-columns: minmax(0, 1fr); }
+  .watch-section .watch-grid { grid-template-columns: minmax(0, 1fr); }
+}
