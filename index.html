@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#f7f6f1">
   <title>Gabin Morel — Portfolio de développeur</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=but3">
   <script src="app.js?v=contact-2" defer></script>
+  <script src="projets-iut.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -20,6 +21,7 @@
         <a href="#projets">Projets</a>
         <a href="#parcours">À propos</a>
         <a href="#veille">Veille</a>
+        <a class="mobile-cv" href="cv-gabin-morel.pdf" download>Télécharger le CV</a>
         <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
       <a class="cv-note" href="cv-gabin-morel.pdf" download aria-label="CV PDF à télécharger">CV PDF <span aria-hidden="true">↓</span></a>
@@ -29,11 +31,10 @@
   <main id="contenu">
     <section id="accueil" class="hero section-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Développeur en alternance · HIFI FILTER</p>
-        <h1 id="hero-title">Du code pensé<br>pour être <em>utile.</em></h1>
-        <p class="hero-description">Je suis Gabin Morel, étudiant en informatique et développeur en alternance. Je développe des interfaces, des outils de consultation et des tests pour les applications utilisées par les équipes de HIFI FILTER.</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> BUT3 Informatique · Parcours Réalisation d’applications</p>
+        <h1 id="hero-title">Développeur<br><em>en alternance</em></h1>
+        <p class="hero-description">Je suis Gabin Morel, étudiant en troisième année de BUT Informatique à l’IUT de Belfort-Montbéliard. Chez HIFI FILTER à Pontarlier, je développe des interfaces et des tests automatisés pour les applications internes.</p>
         <div class="hero-actions"><a class="button button-primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↘</span></a><a class="text-link" href="#parcours">Mon parcours <span aria-hidden="true">→</span></a></div>
-        <div class="hero-caption"><span class="caption-rule" aria-hidden="true"></span><p>De l’interface au traitement des données,<br><strong>comprendre le besoin avant de construire.</strong></p></div>
       </div>
       <div class="hero-visual" aria-label="Illustration de mes domaines de travail : interfaces, données et fiabilité">
         <div class="visual-grid" aria-hidden="true"></div>
@@ -61,30 +62,50 @@
     <div class="discipline-strip section-shell" aria-label="Domaines de travail"><span>Ce que je construis</span><div><span>Interfaces</span><i aria-hidden="true">/</i><span>Applications métiers</span><i aria-hidden="true">/</i><span>Tests & fiabilité</span></div></div>
 
     <section id="projets" class="projects-section section-shell" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow">01 — Projets</p><h2 id="projects-title">Mes projets de développement</h2></div><p>Des applications métiers chez HIFI FILTER et une boutique en ligne réalisée en équipe pendant mon BUT.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">01 — Projets</p><h2 id="projects-title">Mes projets de développement</h2></div><p>Mon stage chez HIFI FILTER et des applications réalisées en équipe à l’IUT.</p></div>
       <div class="project-grid">
         <article class="project-card">
-          <div class="project-cover cover-documents">
-            <div class="document-preview" aria-hidden="true"><div class="preview-caption"><span class="preview-app-icon">h.</span><span>Documents du processus</span><span>···</span></div><div class="preview-file"><span class="document-symbol">PDF</span><div><b>Guide de validation</b><span>Les informations utiles à cette étape</span></div><span>↓</span></div><div class="preview-file"><span class="document-symbol document-blue">DOC</span><div><b>Modèle de compte rendu</b><span>Un document prêt à télécharger</span></div><span>↓</span></div><div class="preview-file preview-file-last"><span class="document-symbol document-green">XLS</span><div><b>Grille de suivi</b><span>Retrouver le bon document</span></div><span>↓</span></div></div>
-            <span class="cover-caption">Illustration avec des documents fictifs</span>
-          </div>
-          <div class="project-body"><div class="project-meta"><span>Horizon</span><span>Sept. 2026</span></div><h3>Les documents au moment de la validation</h3><p>Un composant pour consulter et télécharger les documents liés au processus en cours.</p><div class="project-tags"><span>TypeScript</span><span>React</span><span>Power Apps</span></div><button class="project-open" type="button" data-project="horizon" aria-haspopup="dialog" aria-label="Explorer le projet Horizon">Explorer le projet <span aria-hidden="true">↗</span></button></div>
-        </article>
-        <article class="project-card">
-          <div class="project-cover cover-charts"><div class="mini-dashboard" aria-hidden="true"><div class="mini-dashboard-heading"><span>Consommations & demandes</span><span class="mini-select">Période ⌄</span></div><div class="mini-chart"><div class="mini-axis"></div><div class="mini-bars"><i style="--height:38%"></i><i style="--height:57%"></i><i style="--height:45%"></i><i style="--height:76%"></i><i style="--height:63%"></i><i style="--height:91%"></i></div><svg viewBox="0 0 310 120" preserveAspectRatio="none"><path d="M15 99L70 70L125 84L180 40L235 55L290 18" fill="none" stroke="#284cdd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-chart-labels"><span>Jan.</span><span>Fév.</span><span>Mar.</span><span>Avr.</span><span>Mai</span><span>Juin</span></div></div><span class="cover-caption">Illustration avec des données fictives</span></div>
-          <div class="project-body"><div class="project-meta"><span>Hello Product</span><span>Oct. 2026</span></div><h3>Les données produit dans un graphique interactif</h3><p>L’adaptation d’un composant pour consulter et filtrer les consommations et les demandes de prix.</p><div class="project-tags"><span>TypeScript</span><span>React</span><span>Dataverse</span></div><button class="project-open" type="button" data-project="dynamicchart" aria-haspopup="dialog" aria-label="Explorer le projet Hello Product">Explorer le projet <span aria-hidden="true">↗</span></button></div>
-        </article>
-        <article class="project-card">
           <div class="project-cover test-illustration">
-            <div class="test-flow" aria-hidden="true"><span>Attendre</span><i>→</i><span>Vérifier</span><i>→</i><span class="test-result">Terminer ✓</span></div>
+            <div class="test-flow" aria-hidden="true"><span>Attendre</span><i>→</i><span>Vérifier</span><i>→</i><span class="test-result">Terminer</span></div>
             <span class="cover-caption">Schéma de principe</span>
           </div>
           <div class="project-body">
-            <div class="project-meta"><span>DataCuddle</span><span>Sept.–oct. 2026</span></div>
-            <h3>Vérifier un résultat différé</h3>
-            <p>Des contrôles répétés pour tester les traitements dont le résultat arrive après un délai.</p>
-            <div class="project-tags"><span>Python</span><span>Tests automatisés</span></div>
+            <div class="project-meta"><span>DataCuddle · Stage et alternance</span><span>2026</span></div>
+            <h3>Fiabiliser des tests sur Dataverse</h3>
+            <p>Pendant mon stage, j’ai contribué à des scénarios de test en Python et pytest. Cette fiche présente une évolution réalisée ensuite en alternance.</p>
+            <div class="project-tags"><span>Python</span><span>pytest</span><span>Dataverse</span></div>
             <button class="project-open" type="button" data-project="datacuddle" aria-haspopup="dialog" aria-label="Explorer le projet DataCuddle">Explorer le projet <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-cover cover-golden">
+            <div class="golden-flow" aria-hidden="true">
+              <strong>Golden Coast</strong>
+              <span>Carte des emplacements</span>
+              <span>API REST</span>
+              <span>Base PostgreSQL</span>
+            </div>
+            <span class="cover-caption">Schéma de l’application</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>Golden Coast · SAÉ</span><span>2025–2026</span></div>
+            <h3>Gérer les emplacements d’un festival</h3>
+            <p>J’ai travaillé sur la carte des emplacements, les traductions et les routes de l’API de cette application réalisée en équipe.</p>
+            <div class="project-tags"><span>Vue 3</span><span>Express</span><span>PostgreSQL</span></div>
+            <button class="project-open" type="button" data-project="goldencoast" aria-haspopup="dialog" aria-label="Explorer le projet Golden Coast">Explorer le projet <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-cover cover-puissance">
+            <img class="console-preview" src="images/puissance-x-console.webp" width="640" height="644" loading="lazy" decoding="async" alt="Puissance X en console avec le plateau et une demande de ressaisie après une entrée invalide">
+            <span class="cover-caption">Capture de la version console</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>Puissance X · SAÉ</span><span>Mai–juin 2025</span></div>
+            <h3>Programmer un adversaire pour Puissance X</h3>
+            <p>J’ai participé à la version JavaFX et travaillé sur l’algorithme qui permet au robot d’anticiper les coups.</p>
+            <div class="project-tags"><span>Java</span><span>JavaFX</span><span>Minimax</span></div>
+            <button class="project-open" type="button" data-project="puissancex" aria-haspopup="dialog" aria-label="Explorer le projet Puissance X">Explorer le projet <span aria-hidden="true">↗</span></button>
           </div>
         </article>
         <article class="project-card">
@@ -104,18 +125,35 @@
           </div>
         </article>
       </div>
+      <details class="other-projects">
+        <summary>Autres réalisations chez HIFI FILTER</summary>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-cover cover-documents">
+              <div class="document-preview" aria-hidden="true"><div class="preview-caption"><span class="preview-app-icon">h.</span><span>Documents du processus</span><span>···</span></div><div class="preview-file"><span class="document-symbol">PDF</span><div><b>Guide de validation</b><span>Les informations utiles à cette étape</span></div><span>↓</span></div><div class="preview-file"><span class="document-symbol document-blue">DOC</span><div><b>Modèle de compte rendu</b><span>Un document prêt à télécharger</span></div><span>↓</span></div><div class="preview-file preview-file-last"><span class="document-symbol document-green">XLS</span><div><b>Grille de suivi</b><span>Retrouver le bon document</span></div><span>↓</span></div></div>
+              <span class="cover-caption">Illustration avec des documents fictifs</span>
+            </div>
+            <div class="project-body"><div class="project-meta"><span>Horizon</span><span>Sept. 2026</span></div><h3>Les documents au moment de la validation</h3><p>Un composant pour consulter et télécharger les documents liés au processus en cours.</p><div class="project-tags"><span>TypeScript</span><span>React</span><span>Power Apps</span></div><button class="project-open" type="button" data-project="horizon" aria-haspopup="dialog" aria-label="Explorer le projet Horizon">Explorer le projet <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover cover-charts"><div class="mini-dashboard" aria-hidden="true"><div class="mini-dashboard-heading"><span>Consommations & demandes</span><span class="mini-select">Période ⌄</span></div><div class="mini-chart"><div class="mini-axis"></div><div class="mini-bars"><i style="--height:38%"></i><i style="--height:57%"></i><i style="--height:45%"></i><i style="--height:76%"></i><i style="--height:63%"></i><i style="--height:91%"></i></div><svg viewBox="0 0 310 120" preserveAspectRatio="none"><path d="M15 99L70 70L125 84L180 40L235 55L290 18" fill="none" stroke="#284cdd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-chart-labels"><span>Jan.</span><span>Fév.</span><span>Mar.</span><span>Avr.</span><span>Mai</span><span>Juin</span></div></div><span class="cover-caption">Illustration avec des données fictives</span></div>
+            <div class="project-body"><div class="project-meta"><span>Hello Product</span><span>Oct. 2026</span></div><h3>Les données produit dans un graphique interactif</h3><p>L’adaptation d’un composant pour consulter et filtrer les consommations et les demandes de prix.</p><div class="project-tags"><span>TypeScript</span><span>React</span><span>Dataverse</span></div><button class="project-open" type="button" data-project="dynamicchart" aria-haspopup="dialog" aria-label="Explorer le projet Hello Product">Explorer le projet <span aria-hidden="true">↗</span></button></div>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section id="parcours" class="about-section" aria-labelledby="about-title">
       <div class="section-shell about-inner">
         <div class="about-copy">
           <p class="eyebrow">02 — À propos</p>
-          <h2 id="about-title">Apprendre.<br>Construire.<br><em>Faire évoluer.</em></h2>
-          <p>En alternance chez HIFI FILTER, je participe à l’évolution d’applications internes, des interfaces aux traitements et aux tests qui les accompagnent.</p>
+          <h2 id="about-title">Mon parcours en informatique</h2>
+          <p>J’ai découvert Power Platform et les tests automatisés pendant mon stage de deuxième année chez HIFI FILTER. Depuis septembre 2026, je poursuis dans la même équipe en alternance et j’interviens aussi sur des interfaces métier.</p>
           <p>Sur les graphiques de Hello Product, j’ai repris un composant existant et ajusté l’intégration après les retours de revue de code. Ces échanges m’ont aidé à préciser le comportement des filtres et à choisir les cas à tester.</p>
           <div class="skill-groups">
-            <div><h3>Développement</h3><p>TypeScript · React · Python · Flask · SQL</p></div>
-            <div><h3>Outils et intégration</h3><p>Power Apps · Dataverse · Git · Azure DevOps</p></div>
+            <div><h3>Développement</h3><p>Java · Python · TypeScript · React · Vue · SQL</p></div>
+            <div><h3>Outils et intégration</h3><p>Power Apps · Dataverse · pytest · Git · Azure DevOps</p></div>
+            <div><h3>Travail en équipe</h3><p>Prendre en compte les retours de revue de code, documenter une API et partager l’avancement des tâches.</p></div>
           </div>
         </div>
         <div class="journey">
@@ -168,8 +206,9 @@
       <div class="contact-copy">
         <p class="eyebrow">04 — Contact</p>
         <h2 id="contact-title">Une question,<br><em>un projet ?</em></h2>
-        <p>Retrouvez mes dépôts et contributions sur GitHub.</p>
+        <p>Pour discuter d’un projet ou de mon parcours, vous pouvez m’écrire via ce formulaire. Mon CV et mes contributions sont aussi accessibles ci-dessous.</p>
         <a class="text-link contact-link" href="https://github.com/GabinMRL">GitHub · GabinMRL <span aria-hidden="true">↗</span></a>
+        <a class="text-link contact-link" href="cv-gabin-morel.pdf" download>Télécharger mon CV <span aria-hidden="true">↓</span></a>
       </div>
       <div class="contact-form-wrap">
         <div class="contact-status" id="contact-unavailable">

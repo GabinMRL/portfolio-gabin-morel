@@ -140,3 +140,32 @@ select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .demo-cart-form input { width: 65px; margin: 0 6px 6px 0; }
 .demo-cart-form button { margin-bottom: 6px; }
 
+
+.mobile-cv { display: none; }
+.cover-golden { background: #e8ede7; }
+.golden-flow {
+  display: grid;
+  width: min(100%, 300px);
+  gap: 7px;
+  padding: 18px;
+  border: 1px solid #d5ded2;
+  border-radius: 6px;
+  color: #233d33;
+  background: #f9fbf7;
+  font-size: 13px;
+}
+.golden-flow strong { font-family: var(--serif); font-size: 25px; padding-bottom: 4px; }
+.golden-flow span { padding: 6px 9px; border-left: 2px solid #537d68; background: #edf2eb; }
+.cover-puissance { background: #e9e9ed; }
+.console-preview { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: 4px; }
+.other-projects { margin-top: 28px; }
+.other-projects summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.other-projects .project-grid { margin-top: 12px; }
+.project-screenshot { margin: 0; }
+.project-screenshot img { display: block; width: min(100%, 420px); height: auto; border-radius: 4px; }
+.project-screenshot figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.project-links a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-copy .contact-link + .contact-link { display: flex; width: fit-content; margin-top: 12px; }
+@media (min-width: 601px) {
+  .main-nav a.mobile-cv { display: none; }
+}
