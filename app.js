@@ -41,11 +41,11 @@ const projects = {
   },
   datacuddle: {
     title: 'Vérifier un résultat différé avec DataCuddle',
-    context: 'DataCuddle · Alternance chez HIFI FILTER',
-    period: 'Septembre–octobre 2026',
+    context: 'DataCuddle · Stage de S4 et alternance chez HIFI FILTER',
+    period: 'Avril–juin 2026, puis septembre–octobre 2026',
     role: 'Évolution des vérifications, des traces et des tests',
     status: 'Vérifications asynchrones et tests ajoutés',
-    intro: 'J’ai fait évoluer un outil interne de test pour vérifier des traitements dont le résultat n’est pas immédiat.',
+    intro: 'Pendant mon stage de S4, j’ai travaillé sur des scénarios de test en Python et pytest. En alternance, j’ai poursuivi ce travail sur des traitements dont le résultat arrive avec un délai.',
     need: 'Dans un test automatisé, une pause fixe peut retarder la vérification d’un résultat déjà disponible ou déclencher un contrôle trop tôt.',
     contribution: [
       'Répéter la vérification jusqu’à l’obtention du résultat attendu ou jusqu’à un délai maximal.',
@@ -64,6 +64,7 @@ const projects = {
     period: 'Janvier–avril 2025',
     team: '4 personnes',
     role: 'Panier, contrôle des quantités et base de données',
+    choice: 'Une seule requête SQL récupère le stock disponible et la quantité déjà au panier. Le contrôle utilise ainsi la quantité totale demandée, y compris les ajouts précédents.',
     intro: 'En équipe de quatre, nous avons conçu une boutique de skis avec un catalogue, des comptes utilisateurs et un panier.',
     need: 'Le panier doit prendre en compte le stock disponible et les quantités déjà ajoutées pour ce client.',
     contribution: [
@@ -233,6 +234,7 @@ function openProject(key, trigger) {
     <dl class="dialog-facts"><div><dt>Période</dt><dd>${escapeHTML(project.period)}</dd></div><div><dt>Ma contribution</dt><dd>${escapeHTML(project.role)}</dd></div><div><dt>${project.team ? 'Équipe' : 'Avancement'}</dt><dd>${escapeHTML(project.team ?? project.status)}</dd></div></dl>
     <section class="dialog-section"><h3>Le besoin</h3><p>${escapeHTML(project.need)}</p></section>
     <section class="dialog-section"><h3>Ce que j’ai réalisé</h3><ul>${project.contribution.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul></section>
+    ${project.choice ? `<section class="dialog-section dialog-choice"><h3>Le choix technique</h3><p>${escapeHTML(project.choice)}</p></section>` : ''}
     <section class="dialog-section"><h3>Le résultat</h3><p>${escapeHTML(project.result)}</p></section>
     <section class="dialog-evidence"><h3>Démonstration illustrative</h3><p>${escapeHTML(project.evidence)}</p><div class="project-demo"></div></section>
     <section class="dialog-technologies"><p>TECHNOLOGIES MOBILISÉES</p><div class="project-tags">${project.technologies.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div></section>

@@ -4,7 +4,8 @@ Object.assign(projects, {
     context: 'IUT · Projet universitaire en équipe',
     period: 'Année universitaire 2025–2026',
     role: 'Carte, traductions, API et base de données',
-    status: 'Code source disponible sur GitHub',
+    choice: 'Une modification du modèle de données des emplacements touche aussi les services et les prestataires. J’ai adapté les contrôleurs et les routes dans le même changement, puis complété Swagger pour expliquer les données attendues.',
+    team: '5 personnes',
     evidence: 'Les liens GitHub permettent de retrouver les contributions dans le dépôt de l’équipe.',
     intro: 'Nous avons développé une application pour organiser un festival, visualiser le site et gérer les emplacements, prestataires et services.',
     need: 'La carte doit aider à situer les emplacements et afficher les informations utiles à leur gestion. Les routes de l’API doivent suivre les évolutions de la base.',
@@ -19,7 +20,8 @@ Object.assign(projects, {
       { label: 'Dépôt de l’équipe', url: 'https://github.com/EthanRTZ/SAE_S3' },
       { label: 'Ma contribution à la carte', url: 'https://github.com/EthanRTZ/SAE_S3/commit/81a5fd2f892c72efa39b36ae69fc13aa1aa15a33' },
       { label: 'Mes modifications de la base et de l’API', url: 'https://github.com/EthanRTZ/SAE_S3/commit/6262a510d361d12ef81d705a049c00d5cdaf4cb3' },
-      { label: 'Ma contribution à la documentation Swagger', url: 'https://github.com/EthanRTZ/SAE_S3/commit/d6fe85693a3cbacfee17be6abf205472ccd6d7aa' }
+      { label: 'Ma contribution à la documentation Swagger', url: 'https://github.com/EthanRTZ/SAE_S3/commit/d6fe85693a3cbacfee17be6abf205472ccd6d7aa' },
+      { label: 'Capture de la carte publiée par Ethan Rietz', url: 'https://github.com/EthanRTZ/PortfolioMaster/blob/main/assets/projet/map_SAE3.png' }
     ],
     technologies: ['Vue 3', 'Node.js', 'Express', 'PostgreSQL', 'Swagger'],
     learning: 'Faire évoluer une interface, une API et une base relationnelle au sein d’un projet d’équipe.'
@@ -29,7 +31,8 @@ Object.assign(projects, {
     context: 'IUT · Projet universitaire en équipe',
     period: 'Mai–juin 2025',
     role: 'Version JavaFX et algorithme du robot',
-    status: 'Code source disponible sur GitHub',
+    choice: 'Le robot traite d’abord les coups décisifs, gagner immédiatement ou bloquer une victoire adverse. Dans les autres cas, minimax explore les réponses possibles à une profondeur fixée à quatre.',
+    team: '5 personnes',
     evidence: 'Les liens GitHub permettent de retrouver les contributions dans le dépôt de l’équipe.',
     intro: 'Puissance X est un jeu d’alignement jouable en console et avec une interface JavaFX. Le joueur peut affronter un robot.',
     need: 'Le robot doit choisir un coup valide, repérer une victoire immédiate et éviter de laisser l’adversaire gagner au prochain tour.',
@@ -46,7 +49,8 @@ Object.assign(projects, {
     demo: container => showAcademicEvidence(container, 'puissancex'),
     links: [
       { label: 'Dépôt de l’équipe', url: 'https://github.com/EthanRTZ/SAE_2.126' },
-      { label: 'Ma contribution à l’algorithme du robot', url: 'https://github.com/EthanRTZ/SAE_2.126/commit/d84a3ca4b5a6ea7017873584bde64f22a1891da0' }
+      { label: 'Ma contribution à l’algorithme du robot', url: 'https://github.com/EthanRTZ/SAE_2.126/commit/d84a3ca4b5a6ea7017873584bde64f22a1891da0' },
+      { label: 'Capture d’une partie publiée par Ethan Rietz', url: 'https://github.com/EthanRTZ/PortfolioMaster/blob/main/assets/projet/fond-puiss.png' }
     ],
     technologies: ['Java', 'JavaFX', 'Boardifier'],
     learning: 'Séparer la logique du jeu de l’affichage et expliquer la stratégie d’un algorithme de décision.'
