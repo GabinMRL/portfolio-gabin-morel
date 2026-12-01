@@ -259,29 +259,22 @@ select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   text-underline-offset: 3px;
 }
 .watch-brief .watch-link { margin-top: auto; }
-.watch-check {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  background: #fbfbf7;
-  font-size: 13px;
-  line-height: 1.5;
+.watch-insight {
+  padding: clamp(18px, 3vw, 26px);
+  border-left: 2px solid #536e65;
+  background: #f7f8f2;
 }
-.watch-check caption {
-  padding: 0 0 8px;
+.watch-insight h4 {
+  margin: 0 0 8px;
   color: #35574e;
-  font-weight: 600;
-  text-align: left;
+  font-size: 13px;
 }
-.watch-check th, .watch-check td {
-  padding: 11px 12px;
-  border: 1px solid #d5ded5;
-  text-align: left;
-  vertical-align: top;
-  overflow-wrap: anywhere;
+.watch-insight p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
 }
-.watch-check thead th { background: #dfe9df; }
-.watch-check tbody th { font-weight: 500; }
 @media (max-width: 760px) {
   .watch-section .watch-feature { grid-template-columns: minmax(0, 1fr); }
   .watch-section .watch-grid { grid-template-columns: minmax(0, 1fr); }

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f6f1">
   <title>Gabin Morel — Portfolio de développeur</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=veille">
+  <link rel="stylesheet" href="styles.css?v=veille-articles">
   <script src="app.js?v=contact-2" defer></script>
   <script src="projets-iut.js" defer></script>
 </head>
@@ -194,43 +194,36 @@
         <div>
           <p class="eyebrow">Veille informatique</p>
           <h2 id="watch-title">IA et failles de sécurité</h2>
-          <p class="watch-intro">Je m’intéresse aux failles qui peuvent se glisser dans du code assisté par IA et aux droits qu’on donne aux agents de développement.</p>
+          <p class="watch-intro">Je suis les failles qui touchent les assistants IA et la façon dont ces outils changent les délais entre une découverte et un correctif.</p>
         </div>
-        <p class="watch-reviewed">Sources consultées le <time datetime="2026-12-01">1er décembre 2026</time></p>
+        <p class="watch-reviewed">Mis à jour le <time datetime="2026-12-01">1er décembre 2026</time></p>
       </div>
-      <article class="watch-card watch-feature" aria-labelledby="watch-access">
+      <article class="watch-card watch-feature" aria-labelledby="watch-echoleak">
         <div class="watch-feature-copy">
-          <p class="watch-category">Contrôle d’accès · OWASP 2025</p>
-          <h3 id="watch-access">Un document, deux utilisateurs</h3>
-          <p>Les défauts de contrôle d’accès arrivent en tête du Top 10 OWASP de 2025. Dans Horizon, j’ai travaillé sur un composant de consultation de documents. Ça m’a donné envie de creuser ce que je dois vérifier quand une IA m’aide à écrire une fonctionnalité de ce type.</p>
-          <p>Pour tester une fonctionnalité de téléchargement, je préparerais deux comptes et je vérifierais la réponse de l’API pour chacun. Le serveur doit appliquer la règle d’autorisation avant de renvoyer le fichier.</p>
-          <a class="text-link watch-link" href="https://top10.owasp.org/2025/">Voir le Top 10 OWASP <span aria-hidden="true">↗</span></a>
+          <p class="watch-category">Le Monde · <time datetime="2025-06-12">12 juin 2025</time></p>
+          <h3 id="watch-echoleak">EchoLeak, une faille dans Microsoft 365 Copilot</h3>
+          <p>Une faille découverte par Aim Security pouvait exposer des informations auxquelles Copilot avait accès, sans intervention de l’utilisateur. Microsoft l’a corrigée. Au moment de la publication, l’éditeur déclarait qu’aucun client n’avait subi de fuite de données liée à ce cas.</p>
+          <a class="text-link watch-link" href="https://www.lemonde.fr/pixels/article/2025/06/12/une-faille-informatique-detectee-dans-l-ia-microsoft-365-copilot_6612529_4408996.html" hreflang="fr">Lire l’article du Monde <span aria-hidden="true">↗</span></a>
         </div>
-        <table class="watch-check">
-          <caption>Test d’accès sur un document fictif</caption>
-          <thead>
-            <tr><th scope="col">Compte de test</th><th scope="col">Résultat attendu</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Compte habilité</th><td>Document accessible</td></tr>
-            <tr><th scope="row">Compte connecté sans autorisation</th><td>Accès refusé</td></tr>
-          </tbody>
-        </table>
+        <aside class="watch-insight" aria-labelledby="watch-lesson">
+          <h4 id="watch-lesson">Ce que je retiens</h4>
+          <p>Un assistant connecté aux mails et aux fichiers hérite d’un accès à des données sensibles. Si j’intègre un assistant à une application, je veux pouvoir expliquer quelles données il peut consulter et ce qu’il est autorisé à en faire.</p>
+        </aside>
       </article>
       <div class="watch-grid">
-        <article class="watch-card watch-brief" aria-labelledby="watch-autofix">
-          <p class="watch-category">Revue de code · GitHub</p>
-          <h3 id="watch-autofix">Que vaut un correctif proposé par l’IA ?</h3>
-          <p>Copilot Autofix peut suggérer une modification pour certaines alertes d’analyse du code. GitHub demande de relire la suggestion et de la tester avant de l’appliquer.</p>
-          <p>Pour chaque correctif, je garderais un test de régression qui montre le problème et un test qui confirme que les usages existants fonctionnent toujours.</p>
-          <a class="text-link watch-link" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests">Documentation GitHub <span aria-hidden="true">↗</span></a>
+        <article class="watch-card watch-brief" aria-labelledby="watch-mythos">
+          <p class="watch-category">Numerama · <time datetime="2026-09-10">10 septembre 2026</time></p>
+          <h3 id="watch-mythos">Claude Mythos repère des failles. Qui les corrige ?</h3>
+          <p>Dans le bilan d’Anthropic au 26 août 2026 analysé par Numerama, le tableau de bord comptait <strong>26&#8239;153 détections, 2&#8239;736 signalements aux mainteneurs et 202 failles corrigées</strong>.</p>
+          <p>Le chiffre qui m’intéresse ensuite, c’est le nombre de correctifs. Chaque signalement doit encore être examiné, puis la correction testée et publiée.</p>
+          <a class="text-link watch-link" href="https://www.numerama.com/cyberguerre/2330439-bilan-apres-5-mois-claude-mythos-a-repere-26-000-failles-mais-moins-de-1-ont-ete-reparees.html" hreflang="fr">Lire l’analyse de Numerama <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="watch-card watch-brief" aria-labelledby="watch-agents">
-          <p class="watch-category">Agents IA · OWASP 2026</p>
-          <h3 id="watch-agents">Quels droits donner à un agent IA ?</h3>
-          <p>Un agent peut lire un ticket et utiliser des outils pour agir. Le guide OWASP sur les agents décrit le risque qu’un contenu externe détourne l’objectif de l’agent.</p>
-          <p>Pour un assistant de suivi de projet, je lui donnerais accès en lecture aux tickets. Il préparerait une proposition, puis une personne la validerait avant toute modification.</p>
-          <a class="text-link watch-link" href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">Lire le guide OWASP sur les agents <span aria-hidden="true">↗</span></a>
+        <article class="watch-card watch-brief" aria-labelledby="watch-disclosure">
+          <p class="watch-category">Anthropic · <time datetime="2026-11-16">16 novembre 2026</time></p>
+          <h3 id="watch-disclosure">En 2027, des failles rendues publiques plus vite</h3>
+          <p>Pour les signalements envoyés à partir du 1er janvier 2027, Anthropic prévoit de passer de 90 jours à <strong>30 jours</strong> avant divulgation pour les failles graves ou critiques, et à <strong>45 jours</strong> pour les autres.</p>
+          <p>Je suivrai la façon dont les petites équipes open source s’organisent pour vérifier le problème, préparer le correctif et publier une mise à jour dans ce délai.</p>
+          <a class="text-link watch-link" href="https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines" hreflang="en">Lire l’annonce d’Anthropic (EN) <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
