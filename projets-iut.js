@@ -18,7 +18,7 @@ Object.assign(projects, {
     screenshot: {
       src: 'images/golden-coast-emplacement.webp',
       alt: 'Fenêtre d’un emplacement attribué avec sa surface, ses prises et son accès à l’eau sur la carte Golden Coast',
-      caption: 'Emplacement attribué. Capture de la SAÉ lancée localement avec les données de démonstration du projet.',
+      caption: 'Détail d’un emplacement attribué sur la carte du festival.',
       width: 1363,
       height: 936
     },
