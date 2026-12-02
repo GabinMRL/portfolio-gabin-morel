@@ -25,6 +25,23 @@ function strokeTrail(context, points, lengths, progress) {
   return [x, y];
 }
 
+function distanceToTrail(points, x, y) {
+  let closest = Infinity;
+
+  for (let index = 1; index < points.length; index += 1) {
+    const [startX, startY] = points[index - 1];
+    const [endX, endY] = points[index];
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const projection = ((x - startX) * dx + (y - startY) * dy) / (dx * dx + dy * dy || 1);
+    const portion = Math.max(0, Math.min(1, projection));
+    const distance = Math.hypot(x - startX - portion * dx, y - startY - portion * dy);
+    closest = Math.min(closest, distance);
+  }
+
+  return closest;
+}
+
 function initializeStation(station) {
   const panel = station.querySelector('.map-panel');
   const map = station.querySelector('.station-map');
@@ -153,19 +170,51 @@ function initializeStation(station) {
     frame = window.requestAnimationFrame(animate);
   }
 
-  for (const route of routes) {
-    route.button.addEventListener('click', () => {
-      active = route;
-      updateCases();
-      trace();
-      status.textContent = route.label + ' sélectionné.';
-      if (url.protocol === 'http:' || url.protocol === 'https:') {
-        url.hash = window.location.hash;
-        url.searchParams.set('projet', route.key);
-        window.history.replaceState(window.history.state, '', url);
-      }
-    });
+  function selectRoute(route) {
+    active = route;
+    updateCases();
+    trace();
+    status.textContent = route.label + ' sélectionné.';
+
+    if (url.protocol === 'http:' || url.protocol === 'https:') {
+      url.hash = window.location.hash;
+      url.searchParams.set('projet', route.key);
+      window.history.replaceState(window.history.state, '', url);
+    }
   }
+
+  function trailAt(event) {
+    if (event.target.closest('.map-project')) return null;
+
+    const { left, top } = map.getBoundingClientRect();
+    const x = event.clientX - left;
+    const y = event.clientY - top;
+    const [nearest, next] = layout
+      .map(({ route, points }) => ({ route, distance: distanceToTrail(points, x, y) }))
+      .sort((a, b) => a.distance - b.distance);
+    const radius = event.pointerType === 'touch' ? 18 : 10;
+
+    if (!nearest || nearest.distance > radius || (next && next.distance - nearest.distance < 3)) {
+      return null;
+    }
+
+    return nearest.route;
+  }
+
+  for (const route of routes) {
+    route.button.addEventListener('click', () => selectRoute(route));
+  }
+
+  map.addEventListener('click', event => {
+    const route = trailAt(event);
+    if (route) selectRoute(route);
+  });
+  map.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') {
+      map.classList.toggle('is-over-trail', trailAt(event) !== null);
+    }
+  });
+  map.addEventListener('pointerleave', () => map.classList.remove('is-over-trail'));
 
   for (const button of buttons) {
     button.addEventListener('click', () => setView(button.dataset.stationView));
