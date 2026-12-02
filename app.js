@@ -40,23 +40,25 @@ const projects = {
     learning: 'Reprise de code existant, affichage de données, ergonomie, tests et documentation.'
   },
   datacuddle: {
-    title: 'Vérifier un résultat différé avec DataCuddle',
+    title: 'Automatiser les tests sur Dataverse avec DataCuddle',
     context: 'DataCuddle · Stage de S4 et alternance chez HIFI FILTER',
     period: 'Avril–juin 2026, puis septembre–octobre 2026',
-    role: 'Évolution des vérifications, des traces et des tests',
-    status: 'Vérifications asynchrones et tests ajoutés',
-    intro: 'Pendant mon stage de S4, j’ai travaillé sur des scénarios de test en Python et pytest. En alternance, j’ai poursuivi ce travail sur des traitements dont le résultat arrive avec un délai.',
-    need: 'Dans un test automatisé, une pause fixe peut retarder la vérification d’un résultat déjà disponible ou déclencher un contrôle trop tôt.',
+    role: 'Évolution du moteur de workflows et des vérifications automatisées',
+    status: 'Scénarios pytest et vérifications à délai configurable',
+    intro: 'DataCuddle est un outil Python interne qui permet de lire, modifier et vérifier des données dans Dataverse. Pendant mon stage, j’ai travaillé sur son moteur de workflows et sur les scénarios de test.',
+    need: 'L’équipe voulait automatiser des scénarios qui préparent des données, déclenchent un traitement et vérifient son résultat. À mesure que les scénarios se complexifiaient, il fallait pouvoir ajouter des conditions, répéter des étapes et comprendre ce qui avait échoué.',
     contribution: [
-      'Répéter la vérification jusqu’à l’obtention du résultat attendu ou jusqu’à un délai maximal.',
-      'Rendre configurables l’intervalle entre les contrôles et la durée maximale.',
-      'Ajouter des tests, suivre les opérations et corriger les comportements observés.'
+      'Ajouter une action conditionnelle au moteur JSON et faire remonter l’échec d’une sous-étape au scénario.',
+      'Contribuer aux fonctions de traitement des données, aux boucles sur des listes et aux traces d’exécution.',
+      'Écrire des scénarios Python avec pytest qui utilisent les opérations de DataCuddle pour préparer et vérifier les données.',
+      'En alternance, remplacer l’attente fixe par des vérifications répétées à intervalle configurable, jusqu’au résultat attendu ou au délai maximal.'
     ],
-    result: 'Le contrôle peut terminer dès que le résultat attendu est présent. Si ce résultat n’arrive pas avant la limite prévue, la vérification échoue explicitement.',
+    choice: 'Une partie de la logique ajoutée aux workflows JSON existait déjà en Python. Après discussion avec l’équipe, nous avons choisi d’écrire les nouveaux scénarios de test en Python avec pytest, en réutilisant les opérations de DataCuddle.',
+    result: 'Un scénario peut préparer ses données et vérifier le résultat d’un traitement. Pour un résultat différé, le test s’arrête dès que le résultat attendu apparaît et signale clairement un échec si le délai est dépassé.',
     evidence: 'Lancez l’une des deux simulations pour voir la vérification s’arrêter à l’obtention du résultat ou à l’expiration du délai.',
     demo: initPollingDemo,
-    technologies: ['Python', 'Tests automatisés', 'Git', 'Azure DevOps'],
-    learning: 'Fiabilité des tests, gestion des délais, diagnostic et amélioration d’un outil existant.'
+    technologies: ['Python', 'pytest', 'JSON', 'Dataverse', 'Azure DevOps'],
+    learning: 'Conception de scénarios de test, gestion des délais et maintenance d’un moteur de workflows.'
   },
   glisspro: {
     title: 'Développer une boutique de skis avec GlissPro',
