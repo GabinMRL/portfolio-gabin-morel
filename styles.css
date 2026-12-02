@@ -717,28 +717,8 @@ h2 {
   object-fit: contain;
 }
 
-.golden-flow {
-  display: grid;
-  width: min(100%, 16rem);
-  gap: .38rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: #f9fbf7;
-  color: #233d33;
-  font-size: .8rem;
-}
-
-.golden-flow strong {
-  margin-bottom: .25rem;
-  font: 725 1.4rem/1.15 var(--heading);
-  letter-spacing: -.045em;
-}
-
-.golden-flow span {
-  padding: .34rem .5rem;
-  border-inline-start: 2px solid #537d68;
-  background: #edf2eb;
+.cover-golden {
+  background: #e5ece5;
 }
 
 .mini-dashboard,
@@ -1500,6 +1480,10 @@ dialog::backdrop {
   width: min(100%, 26rem);
   height: auto;
   border-radius: .35rem;
+}
+
+.project-screenshot-wide img {
+  width: min(100%, 42rem);
 }
 
 .project-screenshot figcaption {

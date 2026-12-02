@@ -15,6 +15,13 @@ Object.assign(projects, {
       'Compléter la documentation Swagger des routes de programmation, de scènes, de services et d’avis.'
     ],
     result: 'La carte permet de consulter les emplacements. La documentation précise comment utiliser les routes mises à jour.',
+    screenshot: {
+      src: 'images/golden-coast-emplacement.webp',
+      alt: 'Fenêtre d’un emplacement attribué avec sa surface, ses prises et son accès à l’eau sur la carte Golden Coast',
+      caption: 'Emplacement attribué. Capture de la SAÉ lancée localement avec les données de démonstration du projet.',
+      width: 1363,
+      height: 936
+    },
     demo: container => showAcademicEvidence(container, 'goldencoast'),
     links: [
       { label: 'Dépôt de l’équipe', url: 'https://github.com/EthanRTZ/SAE_S3' },
@@ -42,6 +49,8 @@ Object.assign(projects, {
     result: 'Le robot évalue les positions du plateau et choisit un coup selon les réponses possibles de son adversaire.',
     screenshot: {
       src: 'images/puissance-x-console.webp',
+      width: 640,
+      height: 644,
       alt: 'Plateau Puissance X en console avec un message après la saisie de la lettre A',
       caption: 'Dans la version console, une saisie invalide déclenche un message et le jeu redemande une colonne.'
     },
@@ -62,11 +71,15 @@ function showAcademicEvidence(container, key) {
   if (project.screenshot) {
     const figure = document.createElement('figure');
     figure.className = 'project-screenshot';
+    if (project.screenshot.width > project.screenshot.height) {
+      figure.classList.add('project-screenshot-wide');
+    }
     const image = document.createElement('img');
     image.src = project.screenshot.src;
     image.alt = project.screenshot.alt;
-    image.width = 640;
-    image.height = 644;
+    image.width = project.screenshot.width;
+    image.height = project.screenshot.height;
+    image.decoding = 'async';
     const caption = document.createElement('figcaption');
     caption.textContent = project.screenshot.caption;
     figure.append(image, caption);
